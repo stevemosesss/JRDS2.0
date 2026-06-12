@@ -1,0 +1,11 @@
+
+安装JDK17运行 照书上方法一样的
+classpath  .;【你的路径】
+path：设置环境变量
+java -version显示版本17就行了
+下载了JFX不需要安装，放在能找得到的路径就行
+记得改成自己电脑上JFX的路径
+
+javac --module-path E:\computer_major\java2\openjfx-17.0.18_windows-x64_bin-sdk\javafx-sdk-17.0.18\lib --add-modules javafx.controls -d bin com/Main.java
+
+java --module-path E:\computer_major\java2\openjfx-17.0.18_windows-x64_bin-sdk\javafx-sdk-17.0.18\lib --add-modules javafx.controls -cp bin com.Main
