@@ -1,9 +1,28 @@
 @REM e:\aaaaaaaaaaaaaaxueguihua\Universal\dayixinsheng\someProjactFolder\testgit\JRDS2.0\build_run.bat
+@REM @chcp 65865  »¹ÊÇÓÃgbk°É
 @echo off
 rem ====== JRDS2.0 build & run (JDK17 + JavaFX17) ======
 set JFX=E:\computer_major\java2\openjfx-17.0.18_windows-x64_bin-sdk\javafx-sdk-17.0.18\lib
 set MAIN=com.jrds.app.Menu
+
+rem µİ¹éÊÕ¼¯ src ÏÂËùÓĞ .java Ô´ÎÄ¼ş£¨´ø°ü½á¹¹£©£¬±àÒëÊä³öµ½ bin Ä¿Â¼
+dir /s /b src\*.java > build\sources.txt
+if errorlevel 1 (
+    echo [ERROR] Î´ÕÒµ½ src ÏÂµÄ .java Ô´ÎÄ¼ş
+    exit /b 1
+)
+
+javac -encoding UTF-8 --module-path %JFX% --add-modules javafx.controls -d bin @build\sources.txt
+if errorlevel 1 (
+    echo [ERROR] javac ±àÒëÊ§°Ü
+    exit /b 1
+) else (
+    echo [INFO] ³É¹¦±àÒë
+)
+
+
+
 java --module-path %JFX% --add-modules javafx.controls -cp bin %MAIN%
 @REM java --module-path E:\computer_major\java2\openjfx-17.0.18_windows-x64_bin-sdk\javafx-sdk-17.0.18\lib --add-modules javafx.controls -cp bin com.jrds.app.Menu 
-@REM åœ¨é¡¹ç›®src/binåŒç›®å½•ä¸‹è¿è¡Œï¼Œsrcå…¨é™å®šåå¼€å§‹
+@REM ÔÚÏîÄ¿src/binÍ¬Ä¿Â¼ÏÂÔËĞĞ£¬srcÈ«ÏŞ¶¨Ãû¿ªÊ¼
 
